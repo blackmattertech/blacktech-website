@@ -1,20 +1,17 @@
 const TECH_STACK_ITEMS = [
-  "React Frontend Systems",
-  "Next.js Scalable Apps",
-  "Node.js Backend Architecture",
-  "Supabase Real-time Database",
-  "PostgreSQL Data Systems",
-  "Tailwind Modern UI",
-  "OpenAI AI Integrations",
-  "Stripe Payment Systems",
-  "AWS Cloud Infrastructure",
-  "Firebase Realtime Apps",
-  "REST API Integrations",
-  "GraphQL Data Layer",
-  "Automation Workflows",
-  "Webhooks & Event Systems",
-  "Secure Authentication Systems",
-  "High Performance Hosting",
+  "React",
+  "Next.js",
+  "Node.js",
+  "PostgreSQL",
+  "Supabase",
+  "Tailwind CSS",
+  "Razorpay",
+  "Cashfree",
+  "GitHub",
+  "Ruby",
+  "Python",
+  "MongoDB",
+  "Firebase",
 ] as const;
 
 const SOLUTION_ITEMS = [
@@ -78,7 +75,7 @@ function MarqueeRow({ items, direction }: MarqueeRowProps) {
 
 export default function PremiumCapabilitiesMarquee() {
   return (
-    <section className="bg-black py-2 text-white">
+    <div className="bg-black py-2 text-white">
       <div className="relative overflow-hidden bg-[#f2f2f2] py-0.5">
         <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#f2f2f2] to-transparent md:w-20" />
         <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#f2f2f2] to-transparent md:w-20" />
@@ -86,6 +83,6 @@ export default function PremiumCapabilitiesMarquee() {
         <MarqueeRow items={TECH_STACK_ITEMS} direction="left" />
         <MarqueeRow items={SOLUTION_ITEMS} direction="right" />
       </div>
-    </section>
+    </div>
   );
 }

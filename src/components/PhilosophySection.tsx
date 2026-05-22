@@ -1,6 +1,6 @@
-import { SpotlightSectionHeading } from "./SpotlightSectionHeading";
+import { openProjectFormModal } from "../constants/projectFormModal";
+import TextType from "./TextType";
 
-const MAIL = "mailto:info@blackmattertech.com";
 const BLOCKS = [
   {
     title: "Leads Coming, But Not Converting?",
@@ -47,16 +47,23 @@ export default function PhilosophySection() {
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(255,255,255,0.05)_0%,_transparent_55%)]" />
 
-      <div className="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-6xl items-center px-6 md:px-8">
-        <div className="w-full py-16 lg:py-0">
+      <div className="relative z-10 mx-auto flex min-h-[calc(100vh-4rem)] w-full max-w-6xl items-start px-6 pt-20 md:px-8 md:pt-24 lg:pt-28">
+        <div className="w-full pb-16">
           <p className="mb-3 text-xs font-medium uppercase tracking-[0.2em] text-white/45">
             BlackMatter Technologies
           </p>
-          <div className="max-w-5xl">
-            <SpotlightSectionHeading>
-              From Scattered Tools to Scalable Systems
-            </SpotlightSectionHeading>
-          </div>
+          <TextType
+            as="h1"
+            text="From Scattered Tools to Scalable Systems"
+            className="max-w-5xl text-balance text-4xl font-semibold uppercase tracking-[0.12em] text-white sm:text-5xl sm:tracking-[0.16em] md:text-6xl md:tracking-[0.18em]"
+            typingSpeed={40}
+            deletingSpeed={28}
+            pauseDuration={1800}
+            initialDelay={140}
+            loop={false}
+            showCursor={false}
+            startOnVisible
+          />
           <p className="mt-6 max-w-3xl text-lg leading-relaxed text-white/65 sm:text-xl">
             If your business is running on WhatsApp, Excel, and disconnected
             tools - you are not alone. But you are also not set up to scale.
@@ -89,15 +96,13 @@ export default function PhilosophySection() {
           <div className="mt-8 flex flex-wrap gap-4">
             <a
               href="#contact"
+              onClick={(e) => {
+                e.preventDefault();
+                openProjectFormModal();
+              }}
               className="inline-flex h-14 items-center justify-center rounded-full bg-white px-10 py-4 text-lg font-medium text-black transition-opacity hover:opacity-90"
             >
               Let&apos;s Build Your System
-            </a>
-            <a
-              href={MAIL}
-              className="liquid-glass inline-flex h-14 items-center justify-center rounded-full px-10 py-4 text-lg font-medium text-white transition-colors hover:bg-white/5"
-            >
-              Talk to Us
             </a>
           </div>
         </div>

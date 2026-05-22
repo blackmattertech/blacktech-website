@@ -1,47 +1,78 @@
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
+import { SiteLoadContext } from "./context/SiteLoadContext";
 import AboutSection from "./components/AboutSection";
-import PrinciplesSection from "./components/PrinciplesSection";
 import ContactSection from "./components/ContactSection";
-import SplineFooterSection from "./components/SplineFooterSection";
 import LoadingScreen from "./components/LoadingScreen";
-import MarqueeStrip from "./components/MarqueeStrip";
 import OrbisLabsVideoSection from "./components/OrbisLabsVideoSection";
-import PhilosophySection from "./components/PhilosophySection";
-import PremiumCapabilitiesMarquee from "./components/PremiumCapabilitiesMarquee";
 import ServicesSection from "./components/ServicesSection";
-import SpaceCTASection from "./components/SpaceCTASection";
-import SocialSpreadCard from "./components/SocialSpreadCard";
-import SystemsCollectionSection from "./components/SystemsCollectionSection";
+
+const PrinciplesSection = lazy(
+  () => import("./components/PrinciplesSection"),
+);
+const SystemsCollectionSection = lazy(
+  () => import("./components/SystemsCollectionSection"),
+);
+const PhilosophySection = lazy(
+  () => import("./components/PhilosophySection"),
+);
+const SpaceCTASection = lazy(() => import("./components/SpaceCTASection"));
+const HomeBlogsSection = lazy(
+  () => import("./components/HomeBlogsSection"),
+);
+const SplineFooterSection = lazy(
+  () => import("./components/SplineFooterSection"),
+);
+
+function SectionFallback() {
+  return <div className="min-h-[50vh] bg-black" aria-hidden />;
+}
 
 export default function Index() {
-  const reduce = useReducedMotion();
-  const [isLoading, setIsLoading] = useState(true);
+  const reduce = useReducedMotion() ?? false;
+  const [isLoading, setIsLoading] = useState(!reduce);
+  const [siteReady, setSiteReady] = useState(reduce);
 
   useEffect(() => {
-    if (reduce) setIsLoading(false);
+    if (reduce) {
+      setIsLoading(false);
+      setSiteReady(true);
+    }
   }, [reduce]);
 
+  const handleLoadComplete = () => {
+    setIsLoading(false);
+    setSiteReady(true);
+  };
+
   return (
-    <>
-      {isLoading && (
-        <LoadingScreen onComplete={() => setIsLoading(false)} />
-      )}
+    <SiteLoadContext.Provider value={siteReady}>
+      {isLoading && <LoadingScreen onComplete={handleLoadComplete} />}
       <div className="min-h-screen bg-black text-white">
-        <SocialSpreadCard />
         <OrbisLabsVideoSection />
 
         <AboutSection />
-        <PrinciplesSection />
+        <Suspense fallback={<SectionFallback />}>
+          <PrinciplesSection />
+        </Suspense>
         <ServicesSection />
-        <SystemsCollectionSection />
-        <PremiumCapabilitiesMarquee />
-        <PhilosophySection />
-        <SpaceCTASection />
-        <MarqueeStrip />
+        <Suspense fallback={<SectionFallback />}>
+          <SystemsCollectionSection />
+        </Suspense>
+        <Suspense fallback={<SectionFallback />}>
+          <PhilosophySection />
+        </Suspense>
+        <Suspense fallback={<SectionFallback />}>
+          <SpaceCTASection />
+        </Suspense>
         <ContactSection />
-        <SplineFooterSection />
+        <Suspense fallback={<SectionFallback />}>
+          <HomeBlogsSection />
+        </Suspense>
+        <Suspense fallback={<SectionFallback />}>
+          <SplineFooterSection />
+        </Suspense>
       </div>
-    </>
+    </SiteLoadContext.Provider>
   );
 }

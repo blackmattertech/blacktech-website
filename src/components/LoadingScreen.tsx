@@ -13,7 +13,7 @@ export default function LoadingScreen({
 
   useEffect(() => {
     const start = performance.now();
-    const duration = 5000;
+    const duration = 2000;
     let raf = 0;
     const step = (now: number) => {
       const t = Math.min(1, (now - start) / duration);

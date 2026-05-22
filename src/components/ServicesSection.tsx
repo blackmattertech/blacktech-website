@@ -2,6 +2,8 @@ import { openProjectFormModal } from "../constants/projectFormModal";
 import { SpotlightSectionHeading } from "./SpotlightSectionHeading";
 import { ImmersiveReveal } from "./motion/ImmersiveReveal";
 import { AnimatePresence, motion } from "framer-motion";
+import { useSiteLoadReady } from "../context/SiteLoadContext";
+import { useVideoPlayback } from "../hooks/useVideoPlayback";
 import { type MouseEvent, useEffect, useRef, useState } from "react";
 
 const WEB_DESIGN_POINTS = [
@@ -241,38 +243,15 @@ function ServiceFeaturePanel({
 }) {
   const n = labels.length;
   const hoverVideoRef = useRef<HTMLVideoElement | null>(null);
+  const siteReady = useSiteLoadReady();
   const textShadowOnVideo =
     "drop-shadow-[0_2px_18px_rgba(0,0,0,0.92)] drop-shadow-[0_1px_4px_rgba(0,0,0,0.75)]";
 
-  useEffect(() => {
-    const video = hoverVideoRef.current;
-    if (!video || !textBlockHoverVideoSrc) return;
-
-    const tryPlay = () => {
-      video.defaultMuted = true;
-      video.muted = true;
-      video.playsInline = true;
-      video.setAttribute("muted", "");
-      video.setAttribute("playsinline", "");
-      video.setAttribute("webkit-playsinline", "true");
-      void video.play().catch(() => {});
-    };
-
-    const onVisibilityChange = () => {
-      if (!document.hidden) tryPlay();
-    };
-
-    tryPlay();
-    video.addEventListener("canplay", tryPlay);
-    document.addEventListener("visibilitychange", onVisibilityChange);
-    window.addEventListener("touchstart", tryPlay, { once: true, passive: true });
-
-    return () => {
-      video.removeEventListener("canplay", tryPlay);
-      document.removeEventListener("visibilitychange", onVisibilityChange);
-      window.removeEventListener("touchstart", tryPlay);
-    };
-  }, [textBlockHoverVideoSrc]);
+  useVideoPlayback(hoverVideoRef, {
+    enabled: siteReady && Boolean(textBlockHoverVideoSrc),
+    playInView: true,
+    src: textBlockHoverVideoSrc,
+  });
 
   const handleHoverVideoTimeUpdate = () => {
     if (hoverVideoSegmentLoopSec == null) return;
@@ -327,7 +306,7 @@ function ServiceFeaturePanel({
                 muted
                 loop={hoverVideoSegmentLoopSec == null}
                 playsInline
-                preload="auto"
+                preload="none"
                 aria-hidden
                 onLoadedData={() => {
                   void hoverVideoRef.current?.play().catch(() => {});

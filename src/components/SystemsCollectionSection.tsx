@@ -3,7 +3,10 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ImmersiveReveal } from "./motion/ImmersiveReveal";
 import SplitText from "./SplitText";
+import { useSiteLoadReady } from "../context/SiteLoadContext";
+import MutedLoopVideo from "./MutedLoopVideo";
 import { SPOTLIGHT_SECTION_HEADING_TYPO } from "./SpotlightSectionHeading";
+import PremiumCapabilitiesMarquee from "./PremiumCapabilitiesMarquee";
 
 const GITHUB_ORG = "https://github.com/blackmattertech";
 
@@ -71,6 +74,8 @@ const CARDS = [
 ] as const;
 
 export default function SystemsCollectionSection() {
+  const siteReady = useSiteLoadReady();
+
   return (
     <section
       id="systems-collection"
@@ -103,13 +108,11 @@ export default function SystemsCollectionSection() {
             >
               {/* Video */}
               <div className="relative aspect-video overflow-hidden">
-                <video
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                <MutedLoopVideo
                   src={card.video}
-                  autoPlay
-                  muted
-                  loop
-                  playsInline
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  playInView
+                  enabled={siteReady}
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
               </div>
@@ -164,6 +167,14 @@ export default function SystemsCollectionSection() {
           ))}
         </div>
       </div>
+
+      <PremiumCapabilitiesMarquee />
+      {/* When this passes the header trigger, nav treats the page as “Contact” (scroll spy). */}
+      <div
+        id="case-studies-marquee-end"
+        aria-hidden
+        className="pointer-events-none h-px w-full"
+      />
     </section>
   );
 }

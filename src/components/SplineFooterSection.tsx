@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { resetCookieConsentAndReload } from "../constants/cookieConsent";
@@ -54,9 +54,24 @@ const SPECS = [
  */
 export default function SplineFooterSection() {
   const reduce = useReducedMotion();
+  const footerRef = useRef<HTMLElement>(null);
+  const [splineInView, setSplineInView] = useState(false);
+
+  useEffect(() => {
+    const el = footerRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setSplineInView(entry.isIntersecting),
+      { rootMargin: "200px 0px", threshold: 0.05 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <footer
+      ref={footerRef}
       id="spline-footer"
       className="relative min-h-[min(100svh,900px)] overflow-x-hidden bg-black text-white selection:bg-white selection:text-black"
       aria-label="Site footer"
@@ -65,15 +80,19 @@ export default function SplineFooterSection() {
         <Suspense
           fallback={<div className="h-full w-full bg-black" aria-hidden />}
         >
-          <div
-            className="absolute inset-0 h-full w-full [&_canvas]:pointer-events-auto"
-            style={{ transform: "translateX(15%)" }}
-          >
-            <Spline
-              scene={SPLINE_SCENE}
-              className="pointer-events-auto h-full w-full !absolute !inset-0"
-            />
-          </div>
+          {splineInView ? (
+            <div
+              className="absolute inset-0 h-full w-full [&_canvas]:pointer-events-auto"
+              style={{ transform: "translateX(15%)" }}
+            >
+              <Spline
+                scene={SPLINE_SCENE}
+                className="pointer-events-auto h-full w-full !absolute !inset-0"
+              />
+            </div>
+          ) : (
+            <div className="h-full w-full bg-[#0a0a0a]" aria-hidden />
+          )}
         </Suspense>
         <div
           className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent"
@@ -93,9 +112,9 @@ export default function SplineFooterSection() {
                 BlackMatter
               </p>
               <h2 className="max-w-xl font-orbitron text-[32px] font-light uppercase leading-[1] tracking-tight text-transparent sm:text-[44px] md:text-[56px] md:leading-[0.95] bg-gradient-to-r from-white/20 via-white/70 to-white bg-clip-text">
-                Systems
+                Engineered for clarity.
                 <br />
-                at a glance •
+                Built for scale.
               </h2>
             </motion.div>
 
@@ -105,8 +124,14 @@ export default function SplineFooterSection() {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: reduce ? 0 : 0.2 }}
             >
-              How we build: typed stacks, clear delivery, and production habits
-              you can run long after launch.
+              At BlackMatter, we specialize in custom software development,
+              operational systems, and scalable web platforms. Our approach
+              combines clean architecture, real-time data systems, and
+              automation-first thinking to help teams operate with precision.
+              <br />
+              <br />
+              We don&apos;t just build products - we build systems that support
+              long-term growth.
             </motion.p>
 
             <motion.div
@@ -210,6 +235,9 @@ export default function SplineFooterSection() {
           >
             <p className="font-jetbrains text-[10px] uppercase tracking-[0.3em] text-white/50">
               Contact us
+            </p>
+            <p className="max-w-sm text-right text-xs leading-relaxed text-neon/90">
+              Tell us your workflow — we&apos;ll design the system around it.
             </p>
             <div className="pointer-events-auto flex w-full flex-wrap gap-2 rounded-2xl border border-white/5 bg-white/10 p-2 backdrop-blur-md md:w-auto md:justify-end md:rounded-full">
               {CONTACT_PILLS.map(({ label, href, Icon }) => (
