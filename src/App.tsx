@@ -1,8 +1,8 @@
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import ConsentAwareAnalytics from "./components/ConsentAwareAnalytics";
-import CookieConsent from "./components/CookieConsent";
-import ProjectInquiryModal from "./components/ProjectInquiryModal";
+import DeferredWidgets from "./components/DeferredWidgets";
+import { SeoProvider } from "./components/PageSeo";
 import ScrollToTop from "./components/ScrollToTop";
 import Index from "./Index";
 

@@ -50,6 +50,37 @@ export default function Index() {
       {isLoading && <LoadingScreen onComplete={handleLoadComplete} />}
       <div className="min-h-screen bg-black text-white">
         <OrbisLabsVideoSection />
+        {showWidgets ? <SocialSpreadCard /> : null}
+
+        <DeferredSection minHeight="32rem" rootMargin="240px 0px">
+          <Suspense fallback={<SectionFallback />}>
+            <AboutSection />
+            <PrinciplesSection />
+          </Suspense>
+        </DeferredSection>
+
+        <DeferredSection minHeight="48rem">
+          <Suspense fallback={<SectionFallback />}>
+            <ServicesSection />
+          </Suspense>
+        </DeferredSection>
+
+        <DeferredSection minHeight="40rem">
+          <Suspense fallback={<SectionFallback />}>
+            <SystemsCollectionSection />
+            <PremiumCapabilitiesMarquee />
+            <PhilosophySection />
+          </Suspense>
+        </DeferredSection>
+
+        <DeferredSection minHeight="36rem">
+          <Suspense fallback={<SectionFallback />}>
+            <SpaceCTASection />
+            <MarqueeStrip />
+            <FaqSection />
+            <ContactSection />
+          </Suspense>
+        </DeferredSection>
 
         <AboutSection />
         <Suspense fallback={<SectionFallback />}>
