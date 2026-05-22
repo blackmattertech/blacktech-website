@@ -1,18 +1,26 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import { visualizer } from "rollup-plugin-visualizer";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    visualizer({
+      filename: "dist/stats.html",
+      open: false,
+      gzipSize: true,
+    }),
+  ],
   build: {
     rollupOptions: {
       output: {
         manualChunks(id) {
-          if (!id.includes("node_modules")) return;
-          if (id.includes("@splinetool")) return "spline";
-          if (id.includes("gsap")) return "gsap";
-          if (id.includes("framer-motion")) return "motion";
-          if (id.includes("hls.js")) return "hls";
-          if (id.includes("react-router")) return "router";
+          if (id.includes("node_modules")) {
+            if (id.includes("framer-motion")) return "vendor-motion";
+            if (id.includes("gsap")) return "vendor-gsap";
+            if (id.includes("@splinetool")) return "vendor-spline";
+            if (id.includes("react-router")) return "vendor-router";
+          }
         },
       },
     },

@@ -5,7 +5,10 @@ import { useMediaLite } from "../hooks/useMediaLite";
 import LazyVideo from "./LazyVideo";
 import { ImmersiveReveal } from "./motion/ImmersiveReveal";
 import SplitText from "./SplitText";
+import { useSiteLoadReady } from "../context/SiteLoadContext";
+import MutedLoopVideo from "./MutedLoopVideo";
 import { SPOTLIGHT_SECTION_HEADING_TYPO } from "./SpotlightSectionHeading";
+import PremiumCapabilitiesMarquee from "./PremiumCapabilitiesMarquee";
 
 const GITHUB_ORG = "https://github.com/blackmattertech";
 
@@ -73,7 +76,7 @@ const CARDS = [
 ] as const;
 
 export default function SystemsCollectionSection() {
-  const mediaLite = useMediaLite();
+  const siteReady = useSiteLoadReady();
 
   return (
     <section
@@ -107,17 +110,12 @@ export default function SystemsCollectionSection() {
             >
               {/* Video */}
               <div className="relative aspect-video overflow-hidden">
-                {mediaLite ? (
-                  <motion.div
-                    className="h-full w-full bg-gradient-to-br from-white/[0.08] to-black"
-                    aria-hidden
-                  />
-                ) : (
-                  <LazyVideo
-                    src={card.video}
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                )}
+                <MutedLoopVideo
+                  src={card.video}
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  playInView
+                  enabled={siteReady}
+                />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
               </div>
 
@@ -171,6 +169,14 @@ export default function SystemsCollectionSection() {
           ))}
         </div>
       </div>
+
+      <PremiumCapabilitiesMarquee />
+      {/* When this passes the header trigger, nav treats the page as “Contact” (scroll spy). */}
+      <div
+        id="case-studies-marquee-end"
+        aria-hidden
+        className="pointer-events-none h-px w-full"
+      />
     </section>
   );
 }

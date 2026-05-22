@@ -1,45 +1,54 @@
-import { lazy, Suspense, useState } from "react";
-import DeferredSection from "./components/DeferredSection";
-import { useDeferredMount } from "./hooks/useDeferredMount";
-import { shouldSkipIntroLoader } from "./hooks/useSkipIntroLoader";
+import { lazy, Suspense, useEffect, useState } from "react";
+import { useReducedMotion } from "framer-motion";
+import { SiteLoadContext } from "./context/SiteLoadContext";
+import AboutSection from "./components/AboutSection";
+import ContactSection from "./components/ContactSection";
+import LoadingScreen from "./components/LoadingScreen";
 import OrbisLabsVideoSection from "./components/OrbisLabsVideoSection";
-import SocialSpreadCard from "./components/SocialSpreadCard";
+import ServicesSection from "./components/ServicesSection";
 
-const LoadingScreen = lazy(() => import("./components/LoadingScreen"));
-const AboutSection = lazy(() => import("./components/AboutSection"));
-const PrinciplesSection = lazy(() => import("./components/PrinciplesSection"));
-const ServicesSection = lazy(() => import("./components/ServicesSection"));
+const PrinciplesSection = lazy(
+  () => import("./components/PrinciplesSection"),
+);
 const SystemsCollectionSection = lazy(
-  () => import("./components/SystemsCollectionSection")
+  () => import("./components/SystemsCollectionSection"),
 );
-const PremiumCapabilitiesMarquee = lazy(
-  () => import("./components/PremiumCapabilitiesMarquee")
+const PhilosophySection = lazy(
+  () => import("./components/PhilosophySection"),
 );
-const PhilosophySection = lazy(() => import("./components/PhilosophySection"));
 const SpaceCTASection = lazy(() => import("./components/SpaceCTASection"));
-const MarqueeStrip = lazy(() => import("./components/MarqueeStrip"));
-const FaqSection = lazy(() => import("./components/FaqSection"));
-const ContactSection = lazy(() => import("./components/ContactSection"));
+const HomeBlogsSection = lazy(
+  () => import("./components/HomeBlogsSection"),
+);
 const SplineFooterSection = lazy(
-  () => import("./components/SplineFooterSection")
+  () => import("./components/SplineFooterSection"),
 );
 
 function SectionFallback() {
-  return <div className="min-h-[20rem] bg-black" aria-hidden />;
+  return <div className="min-h-[50vh] bg-black" aria-hidden />;
 }
 
 export default function Index() {
-  const [isLoading, setIsLoading] = useState(() => !shouldSkipIntroLoader());
-  const showWidgets = useDeferredMount();
+  const reduce = useReducedMotion() ?? false;
+  const [isLoading, setIsLoading] = useState(!reduce);
+  const [siteReady, setSiteReady] = useState(reduce);
+
+  useEffect(() => {
+    if (reduce) {
+      setIsLoading(false);
+      setSiteReady(true);
+    }
+  }, [reduce]);
+
+  const handleLoadComplete = () => {
+    setIsLoading(false);
+    setSiteReady(true);
+  };
 
   return (
-    <>
-      {isLoading && (
-        <Suspense fallback={<div className="fixed inset-0 z-[9999] bg-black" aria-hidden />}>
-          <LoadingScreen onComplete={() => setIsLoading(false)} />
-        </Suspense>
-      )}
-      <div className="min-h-screen overflow-x-hidden bg-black text-white">
+    <SiteLoadContext.Provider value={siteReady}>
+      {isLoading && <LoadingScreen onComplete={handleLoadComplete} />}
+      <div className="min-h-screen bg-black text-white">
         <OrbisLabsVideoSection />
         {showWidgets ? <SocialSpreadCard /> : null}
 
@@ -73,12 +82,28 @@ export default function Index() {
           </Suspense>
         </DeferredSection>
 
-        <DeferredSection minHeight="50rem">
-          <Suspense fallback={<SectionFallback />}>
-            <SplineFooterSection />
-          </Suspense>
-        </DeferredSection>
+        <AboutSection />
+        <Suspense fallback={<SectionFallback />}>
+          <PrinciplesSection />
+        </Suspense>
+        <ServicesSection />
+        <Suspense fallback={<SectionFallback />}>
+          <SystemsCollectionSection />
+        </Suspense>
+        <Suspense fallback={<SectionFallback />}>
+          <PhilosophySection />
+        </Suspense>
+        <Suspense fallback={<SectionFallback />}>
+          <SpaceCTASection />
+        </Suspense>
+        <ContactSection />
+        <Suspense fallback={<SectionFallback />}>
+          <HomeBlogsSection />
+        </Suspense>
+        <Suspense fallback={<SectionFallback />}>
+          <SplineFooterSection />
+        </Suspense>
       </div>
-    </>
+    </SiteLoadContext.Provider>
   );
 }

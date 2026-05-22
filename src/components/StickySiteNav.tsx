@@ -20,6 +20,9 @@ const HOME_SCROLL_SECTIONS = [
   { id: "about", href: "/#about" },
   { id: "features", href: "/#features" },
   { id: "systems-collection", href: "/#systems-collection" },
+  /** Past the case-studies marquee → highlight Contact (sentinel sits right under marquee). */
+  { id: "case-studies-marquee-end", href: "/#contact" },
+  { id: "contact", href: "/#contact" },
 ] as const;
 type NavItem = {
   label: string;
@@ -54,9 +57,13 @@ export default function StickySiteNav() {
     ? "/blog"
     : isHomeRoute
       ? activeHomeSection
-      : ["/#hero", "/#about", "/#features", "/#systems-collection"].includes(
-            homeHashHref,
-          )
+      : [
+            "/#hero",
+            "/#about",
+            "/#features",
+            "/#systems-collection",
+            "/#contact",
+          ].includes(homeHashHref)
         ? homeHashHref
       : "/#hero";
 

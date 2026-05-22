@@ -2,6 +2,8 @@ import { openProjectFormModal } from "../constants/projectFormModal";
 import { SpotlightSectionHeading } from "./SpotlightSectionHeading";
 import { ImmersiveReveal } from "./motion/ImmersiveReveal";
 import { AnimatePresence, motion } from "framer-motion";
+import { useSiteLoadReady } from "../context/SiteLoadContext";
+import { useVideoPlayback } from "../hooks/useVideoPlayback";
 import { type MouseEvent, useEffect, useRef, useState } from "react";
 import { useMediaLite } from "../hooks/useMediaLite";
 import { useInView } from "../hooks/useInView";
@@ -243,13 +245,45 @@ function ServiceFeaturePanel({
   hoverVideoSegmentLoopSec?: number;
 }) {
   const n = labels.length;
-  const blockRef = useRef<HTMLDivElement>(null);
-  const mediaLite = useMediaLite();
-  const blockInView = useInView(blockRef, { rootMargin: "200px 0px", once: true });
-  const showVideo =
-    Boolean(textBlockHoverVideoSrc) && !mediaLite && blockInView;
+  const hoverVideoRef = useRef<HTMLVideoElement | null>(null);
+  const siteReady = useSiteLoadReady();
   const textShadowOnVideo =
     "drop-shadow-[0_2px_18px_rgba(0,0,0,0.92)] drop-shadow-[0_1px_4px_rgba(0,0,0,0.75)]";
+
+  useVideoPlayback(hoverVideoRef, {
+    enabled: siteReady && Boolean(textBlockHoverVideoSrc),
+    playInView: true,
+    src: textBlockHoverVideoSrc,
+  });
+
+  const handleHoverVideoTimeUpdate = () => {
+    if (hoverVideoSegmentLoopSec == null) return;
+    const v = hoverVideoRef.current;
+    if (!v) return;
+    const duration = v.duration;
+    const end =
+      Number.isFinite(duration) && duration > 0
+        ? Math.min(hoverVideoSegmentLoopSec, duration)
+        : hoverVideoSegmentLoopSec;
+    if (v.currentTime >= end - 0.04) {
+      v.currentTime = 0;
+    }
+  };
+
+  const handleHoverVideoEnded = () => {
+    if (hoverVideoSegmentLoopSec == null) return;
+    const v = hoverVideoRef.current;
+    if (!v) return;
+    const duration = v.duration;
+    if (
+      Number.isFinite(duration) &&
+      duration > 0 &&
+      duration < hoverVideoSegmentLoopSec
+    ) {
+      v.currentTime = 0;
+      void v.play();
+    }
+  };
 
   return (
     <div className="min-w-0 overflow-hidden rounded-2xl border border-white/[0.12] bg-black/60">
@@ -268,19 +302,22 @@ function ServiceFeaturePanel({
         >
           {textBlockHoverVideoSrc ? (
             <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-              {showVideo ? (
-                <LazyVideo
-                  src={textBlockHoverVideoSrc}
-                  className="h-full w-full object-cover opacity-100"
-                  loop={hoverVideoSegmentLoopSec == null}
-                  rootMargin="0px"
-                />
-              ) : (
-                <div
-                  className="h-full w-full bg-gradient-to-br from-white/[0.06] to-black/80"
-                  aria-hidden
-                />
-              )}
+              <video
+                ref={hoverVideoRef}
+                className="h-full w-full object-cover opacity-100"
+                src={textBlockHoverVideoSrc}
+                autoPlay
+                muted
+                loop={hoverVideoSegmentLoopSec == null}
+                playsInline
+                preload="none"
+                aria-hidden
+                onLoadedData={() => {
+                  void hoverVideoRef.current?.play().catch(() => {});
+                }}
+                onTimeUpdate={handleHoverVideoTimeUpdate}
+                onEnded={handleHoverVideoEnded}
+              />
             </div>
           ) : null}
           <div className="relative z-10 min-w-0">

@@ -1,7 +1,4 @@
-import { Github, Mail, MessageSquare } from "lucide-react";
-import { HERO_H1, HERO_SUBLINE } from "../constants/seo";
-import { useMediaLite } from "../hooks/useMediaLite";
-import LazyVideo from "./LazyVideo";
+import MutedLoopVideo from "./MutedLoopVideo";
 import PageContainer from "./layout/PageContainer";
 import StickySiteNav from "./StickySiteNav";
 
@@ -22,52 +19,13 @@ export default function OrbisLabsVideoSection() {
       className="relative min-h-dvh scroll-mt-16 overflow-hidden rounded-b-2xl bg-black text-white sm:rounded-b-[32px]"
     >
       <StickySiteNav />
-      {mediaLite ? (
-        <img
-          src={HERO_MOBILE}
-          alt="Custom software development company — BlackMatter Technologies"
-          className="absolute inset-0 z-0 h-full w-full object-cover"
-          width={720}
-          height={411}
-          decoding="async"
-          fetchPriority="high"
-          sizes="100vw"
-        />
-      ) : (
-        <LazyVideo
-          src={VIDEO}
-          poster={HERO_POSTER}
-          className="absolute inset-0 z-0 h-full w-full object-cover"
-          rootMargin="0px"
-        />
-      )}
+      <MutedLoopVideo
+        src={VIDEO}
+        className="absolute inset-0 z-0 h-full w-full object-cover"
+        priority
+        enabled
+      />
       <div className="absolute inset-0 z-[1] bg-black/50" />
-
-      <div className="absolute right-4 top-[5.5rem] z-20 flex flex-col gap-3 sm:right-6 md:hidden xl:right-8">
-        <a
-          href="mailto:info@blackmattertech.com"
-          className="liquid-glass flex h-12 w-12 items-center justify-center rounded-xl text-white transition-colors hover:bg-white/10 sm:h-14 sm:w-14 sm:rounded-[1rem]"
-          aria-label="Email BlackMatter Technologies"
-        >
-          <Mail className="h-5 w-5" />
-        </a>
-        <a
-          href="https://github.com/blackmattertech"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="liquid-glass flex h-12 w-12 items-center justify-center rounded-xl text-white transition-colors hover:bg-white/10 sm:h-14 sm:w-14 sm:rounded-[1rem]"
-          aria-label="BlackMatter Technologies on GitHub"
-        >
-          <Github className="h-5 w-5" />
-        </a>
-        <a
-          href="#contact"
-          className="liquid-glass flex h-12 w-12 items-center justify-center rounded-xl text-white transition-colors hover:bg-white/10 sm:h-14 sm:w-14 sm:rounded-[1rem]"
-          aria-label="Contact form"
-        >
-          <MessageSquare className="h-5 w-5" />
-        </a>
-      </div>
 
       <PageContainer className="relative z-10 flex min-h-dvh w-full !max-w-none flex-col justify-center px-4 py-14 pb-16 pt-[max(5.5rem,calc(env(safe-area-inset-top,0px)+4.25rem))] sm:px-6 sm:py-20 sm:pb-20 md:px-8 md:py-24 lg:px-10 lg:py-28 xl:px-12 xl:py-32">
         <div className="relative mt-4 w-full max-w-none text-center max-md:pr-12 sm:mt-6 sm:max-md:pr-14 md:mt-8">

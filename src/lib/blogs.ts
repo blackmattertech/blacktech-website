@@ -169,16 +169,24 @@ async function fetchBlogs(pathWithQuery: string): Promise<BlogRow[]> {
   return Array.isArray(data) ? data : [];
 }
 
-const BLOG_SELECT =
+const BLOG_LIST_SELECT =
+  "?select=id,slug,title,excerpt,cover_image_url,featured_image_url,category,author_name,read_time_minutes,published_at,created_at";
+
+const BLOG_DETAIL_SELECT =
   "?select=id,slug,title,subtitle,excerpt,cover_image_url,featured_image_url,category,author_name,read_time_minutes,content_json,content,is_published,status,published_at,created_at";
 
 const BLOG_ORDER =
   "&order=published_at.desc.nullslast&order=created_at.desc";
 const PUBLISHED_FILTER = "&or=(is_published.eq.true,status.eq.published)";
 
-export async function getPublishedBlogs(): Promise<BlogListItem[]> {
+export async function getPublishedBlogs(limit?: number): Promise<BlogListItem[]> {
+  const safeLimit =
+    limit != null && Number.isFinite(limit)
+      ? Math.max(1, Math.floor(limit))
+      : undefined;
+  const limitQuery = safeLimit != null ? `&limit=${safeLimit}` : "";
   const rows = await fetchBlogs(
-    `${BLOG_SELECT}${PUBLISHED_FILTER}${BLOG_ORDER}`,
+    `${BLOG_LIST_SELECT}${PUBLISHED_FILTER}${BLOG_ORDER}${limitQuery}`,
   );
   return rows.map(mapRowToListItem);
 }
@@ -186,7 +194,7 @@ export async function getPublishedBlogs(): Promise<BlogListItem[]> {
 export async function getPublishedBlogBySlug(slug: string): Promise<BlogDetail | null> {
   const encodedSlug = encodeURIComponent(slug);
   const rows = await fetchBlogs(
-    `${BLOG_SELECT}${PUBLISHED_FILTER}&slug=eq.${encodedSlug}&limit=1`,
+    `${BLOG_DETAIL_SELECT}${PUBLISHED_FILTER}&slug=eq.${encodedSlug}&limit=1`,
   );
   if (rows.length === 0) return null;
   return mapRowToDetail(rows[0]);
@@ -202,7 +210,7 @@ export async function getSimilarPublishedBlogs(
   const safeLimit = Number.isFinite(limit) ? Math.max(1, Math.floor(limit)) : 4;
 
   const primaryRows = await fetchBlogs(
-    `${BLOG_SELECT}${PUBLISHED_FILTER}&category=eq.${encodedCategory}&slug=neq.${encodedExclude}${BLOG_ORDER}&limit=${safeLimit}`,
+    `${BLOG_LIST_SELECT}${PUBLISHED_FILTER}&category=eq.${encodedCategory}&slug=neq.${encodedExclude}${BLOG_ORDER}&limit=${safeLimit}`,
   );
 
   if (primaryRows.length >= safeLimit) {
@@ -210,7 +218,7 @@ export async function getSimilarPublishedBlogs(
   }
 
   const fallbackRows = await fetchBlogs(
-    `${BLOG_SELECT}${PUBLISHED_FILTER}&slug=neq.${encodedExclude}${BLOG_ORDER}&limit=${safeLimit + 4}`,
+    `${BLOG_LIST_SELECT}${PUBLISHED_FILTER}&slug=neq.${encodedExclude}${BLOG_ORDER}&limit=${safeLimit + 4}`,
   );
 
   const seen = new Set(primaryRows.map((row) => row.slug));
