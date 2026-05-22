@@ -52,21 +52,6 @@ const SPECS = [
 /**
  * Site footer: Spline scene + specs + sole “Contact us” entry point (no SiteFooter).
  */
-/** WebGL footer scene — skip on narrow viewports to avoid mobile freezes. */
-function useSplineEnabled() {
-  const [enabled, setEnabled] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
-    const update = () => setEnabled(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-
-  return enabled;
-}
-
 export default function SplineFooterSection() {
   const reduce = useReducedMotion();
   const footerRef = useRef<HTMLElement>(null);

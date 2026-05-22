@@ -5,9 +5,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useSiteLoadReady } from "../context/SiteLoadContext";
 import { useVideoPlayback } from "../hooks/useVideoPlayback";
 import { type MouseEvent, useEffect, useRef, useState } from "react";
-import { useMediaLite } from "../hooks/useMediaLite";
-import { useInView } from "../hooks/useInView";
-import LazyVideo from "./LazyVideo";
 
 const WEB_DESIGN_POINTS = [
   {
@@ -293,7 +290,6 @@ function ServiceFeaturePanel({
         }`}
       >
         <div
-          ref={blockRef}
           className={`group relative isolate min-w-0 overflow-visible p-10 md:p-12 lg:p-14 ${
             flipLayout
               ? "lg:order-2 lg:border-l lg:border-white/[0.1] lg:text-right"

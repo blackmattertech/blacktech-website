@@ -11,7 +11,7 @@ export const DEFAULT_TITLE = SEO_TITLE;
 
 export const DEFAULT_DESCRIPTION = SEO_DESCRIPTION;
 
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/footer-hero.png`;
+export const DEFAULT_OG_IMAGE = `${SITE_URL}/logo.svg`;
 
 export const LOCALE = "en_IN";
 

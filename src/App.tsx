@@ -27,22 +27,23 @@ function RouteFallback() {
 export default function App() {
   return (
     <BrowserRouter>
-      <ProjectInquiryModal />
-      <ScrollToTop />
-      <ConsentAwareAnalytics />
-      <CookieConsent />
-      <Suspense fallback={<RouteFallback />}>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          <Route path="/blog" element={<BlogPage />} />
-          <Route path="/blog/:slug" element={<BlogDetailPage />} />
-          <Route path="/policies" element={<PoliciesPage />} />
-          <Route
-            path="/case-studies/tag-unlimited-erp"
-            element={<TagUnlimitedErpCaseStudyPage />}
-          />
-        </Routes>
-      </Suspense>
+      <SeoProvider>
+        <ScrollToTop />
+        <ConsentAwareAnalytics />
+        <DeferredWidgets />
+        <Suspense fallback={<RouteFallback />}>
+          <Routes>
+            <Route path="/" element={<Index />} />
+            <Route path="/blog" element={<BlogPage />} />
+            <Route path="/blog/:slug" element={<BlogDetailPage />} />
+            <Route path="/policies" element={<PoliciesPage />} />
+            <Route
+              path="/case-studies/tag-unlimited-erp"
+              element={<TagUnlimitedErpCaseStudyPage />}
+            />
+          </Routes>
+        </Suspense>
+      </SeoProvider>
     </BrowserRouter>
   );
 }

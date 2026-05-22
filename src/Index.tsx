@@ -1,11 +1,13 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { useReducedMotion } from "framer-motion";
 import { SiteLoadContext } from "./context/SiteLoadContext";
+import SocialSpreadCard from "./components/SocialSpreadCard";
 import AboutSection from "./components/AboutSection";
 import ContactSection from "./components/ContactSection";
 import LoadingScreen from "./components/LoadingScreen";
 import OrbisLabsVideoSection from "./components/OrbisLabsVideoSection";
 import ServicesSection from "./components/ServicesSection";
+import { shouldSkipIntroLoader } from "./hooks/useSkipIntroLoader";
 
 const PrinciplesSection = lazy(
   () => import("./components/PrinciplesSection"),
@@ -30,15 +32,16 @@ function SectionFallback() {
 
 export default function Index() {
   const reduce = useReducedMotion() ?? false;
-  const [isLoading, setIsLoading] = useState(!reduce);
-  const [siteReady, setSiteReady] = useState(reduce);
+  const skipIntro = shouldSkipIntroLoader();
+  const [isLoading, setIsLoading] = useState(!reduce && !skipIntro);
+  const [siteReady, setSiteReady] = useState(reduce || skipIntro);
 
   useEffect(() => {
-    if (reduce) {
+    if (reduce || skipIntro) {
       setIsLoading(false);
       setSiteReady(true);
     }
-  }, [reduce]);
+  }, [reduce, skipIntro]);
 
   const handleLoadComplete = () => {
     setIsLoading(false);
@@ -50,37 +53,7 @@ export default function Index() {
       {isLoading && <LoadingScreen onComplete={handleLoadComplete} />}
       <div className="min-h-screen bg-black text-white">
         <OrbisLabsVideoSection />
-        {showWidgets ? <SocialSpreadCard /> : null}
-
-        <DeferredSection minHeight="32rem" rootMargin="240px 0px">
-          <Suspense fallback={<SectionFallback />}>
-            <AboutSection />
-            <PrinciplesSection />
-          </Suspense>
-        </DeferredSection>
-
-        <DeferredSection minHeight="48rem">
-          <Suspense fallback={<SectionFallback />}>
-            <ServicesSection />
-          </Suspense>
-        </DeferredSection>
-
-        <DeferredSection minHeight="40rem">
-          <Suspense fallback={<SectionFallback />}>
-            <SystemsCollectionSection />
-            <PremiumCapabilitiesMarquee />
-            <PhilosophySection />
-          </Suspense>
-        </DeferredSection>
-
-        <DeferredSection minHeight="36rem">
-          <Suspense fallback={<SectionFallback />}>
-            <SpaceCTASection />
-            <MarqueeStrip />
-            <FaqSection />
-            <ContactSection />
-          </Suspense>
-        </DeferredSection>
+        {siteReady ? <SocialSpreadCard /> : null}
 
         <AboutSection />
         <Suspense fallback={<SectionFallback />}>

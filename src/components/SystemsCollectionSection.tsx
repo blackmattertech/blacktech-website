@@ -1,8 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { useMediaLite } from "../hooks/useMediaLite";
-import LazyVideo from "./LazyVideo";
 import { ImmersiveReveal } from "./motion/ImmersiveReveal";
 import SplitText from "./SplitText";
 import { useSiteLoadReady } from "../context/SiteLoadContext";
