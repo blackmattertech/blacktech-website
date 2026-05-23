@@ -15,6 +15,23 @@
 }
 
 @layer base {
+  /* Background videos: autoplay only, never show native play UI (esp. iOS Safari). */
+  video.inline-bg-video {
+    pointer-events: none;
+    -webkit-touch-callout: none;
+  }
+
+  video.inline-bg-video::-webkit-media-controls,
+  video.inline-bg-video::-webkit-media-controls-enclosure,
+  video.inline-bg-video::-webkit-media-controls-panel,
+  video.inline-bg-video::-webkit-media-controls-overlay-play-button,
+  video.inline-bg-video::-webkit-media-controls-start-playback-button {
+    display: none !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    -webkit-appearance: none;
+  }
+
   :root {
     --folio-bg: 0 0% 0%;
     --folio-surface: 0 0% 5%;

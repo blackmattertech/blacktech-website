@@ -3,7 +3,10 @@ import { SpotlightSectionHeading } from "./SpotlightSectionHeading";
 import { ImmersiveReveal } from "./motion/ImmersiveReveal";
 import { AnimatePresence, motion } from "framer-motion";
 import { useSiteLoadReady } from "../context/SiteLoadContext";
-import { useVideoPlayback } from "../hooks/useVideoPlayback";
+import {
+  INLINE_VIDEO_CLASS,
+  useVideoPlayback,
+} from "../hooks/useVideoPlayback";
 import { type MouseEvent, useEffect, useRef, useState } from "react";
 
 const WEB_DESIGN_POINTS = [
@@ -300,13 +303,18 @@ function ServiceFeaturePanel({
             <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
               <video
                 ref={hoverVideoRef}
-                className="h-full w-full object-cover opacity-100"
+                className={`${INLINE_VIDEO_CLASS} h-full w-full object-cover opacity-100`}
                 src={textBlockHoverVideoSrc}
                 autoPlay
                 muted
                 loop={hoverVideoSegmentLoopSec == null}
                 playsInline
+                controls={false}
+                disablePictureInPicture
+                disableRemotePlayback
+                controlsList="nodownload noplaybackrate nofullscreen noremoteplayback"
                 preload="none"
+                tabIndex={-1}
                 aria-hidden
                 onLoadedData={() => {
                   void hoverVideoRef.current?.play().catch(() => {});

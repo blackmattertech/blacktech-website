@@ -1,5 +1,8 @@
 import { useRef } from "react";
-import { useVideoPlayback } from "../hooks/useVideoPlayback";
+import {
+  INLINE_VIDEO_CLASS,
+  useVideoPlayback,
+} from "../hooks/useVideoPlayback";
 
 type MutedLoopVideoProps = {
   src: string;
@@ -33,14 +36,19 @@ export default function MutedLoopVideo({
   return (
     <video
       ref={ref}
-      className={className}
+      className={[INLINE_VIDEO_CLASS, className].filter(Boolean).join(" ")}
       src={src}
       autoPlay
       muted
       loop={loop}
       playsInline
+      controls={false}
+      disablePictureInPicture
+      disableRemotePlayback
+      controlsList="nodownload noplaybackrate nofullscreen noremoteplayback"
       preload={priority ? "auto" : "none"}
       aria-hidden
+      tabIndex={-1}
       onLoadedData={onLoadedData}
     />
   );
