@@ -1,5 +1,9 @@
 import { useEffect, useRef } from "react";
 import { useInView } from "../hooks/useInView";
+import {
+  INLINE_VIDEO_CLASS,
+  configureMutedInlineVideo,
+} from "../hooks/useVideoPlayback";
 
 type LazyVideoProps = {
   src: string;
@@ -32,8 +36,7 @@ export default function LazyVideo({
       video.load();
     }
 
-    video.muted = true;
-    video.playsInline = true;
+    configureMutedInlineVideo(video);
     void video.play().catch(() => {});
 
     return () => {
@@ -46,12 +49,18 @@ export default function LazyVideo({
   return (
     <video
       ref={videoRef}
-      className={className}
+      className={[INLINE_VIDEO_CLASS, className].filter(Boolean).join(" ")}
       poster={poster}
       muted
+      autoPlay
       loop={loop}
       playsInline
+      controls={false}
+      disablePictureInPicture
+      disableRemotePlayback
+      controlsList="nodownload noplaybackrate nofullscreen noremoteplayback"
       preload="none"
+      tabIndex={-1}
       aria-hidden
     />
   );

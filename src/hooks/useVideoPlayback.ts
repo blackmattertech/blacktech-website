@@ -8,13 +8,30 @@ const MOBILE_MAX_CONCURRENT =
 
 const playingVideos = new Set<HTMLVideoElement>();
 
+/** Tailwind-friendly class: no pointer hit-target, hide WebKit play overlay. */
+export const INLINE_VIDEO_CLASS =
+  "inline-bg-video pointer-events-none select-none";
+
 export function configureMutedInlineVideo(video: HTMLVideoElement) {
   video.defaultMuted = true;
   video.muted = true;
+  video.autoplay = true;
   video.playsInline = true;
+  video.controls = false;
+  video.disablePictureInPicture = true;
+  video.disableRemotePlayback = true;
   video.setAttribute("muted", "");
+  video.setAttribute("autoplay", "");
   video.setAttribute("playsinline", "");
   video.setAttribute("webkit-playsinline", "true");
+  video.setAttribute("controls", "false");
+  video.setAttribute(
+    "controlslist",
+    "nodownload noplaybackrate nofullscreen noremoteplayback",
+  );
+  video.setAttribute("disablepictureinpicture", "");
+  video.setAttribute("disableremoteplayback", "");
+  video.setAttribute("x-webkit-airplay", "deny");
 }
 
 function releaseVideo(video: HTMLVideoElement) {
@@ -36,9 +53,21 @@ async function tryPlayVideo(video: HTMLVideoElement) {
   try {
     await video.play();
     playingVideos.add(video);
+    return true;
   } catch {
     releaseVideo(video);
+    return false;
   }
+}
+
+function schedulePlayRetries(video: HTMLVideoElement, tryPlay: () => void) {
+  const delays = [0, 120, 300, 600, 1200];
+  const timers = delays.map((ms) =>
+    window.setTimeout(() => {
+      if (video.paused) tryPlay();
+    }, ms),
+  );
+  return () => timers.forEach((id) => clearTimeout(id));
 }
 
 export function pauseVideo(video: HTMLVideoElement | null) {
@@ -92,14 +121,16 @@ export function useVideoPlayback(
     const bindGestureOnce = () => {
       if (gestureBoundRef.current) return;
       gestureBoundRef.current = true;
-      window.addEventListener("touchstart", tryPlay, {
+      const unlock = () => tryPlay();
+      window.addEventListener("touchstart", unlock, {
         once: true,
         passive: true,
       });
-      window.addEventListener("pointerdown", tryPlay, {
+      window.addEventListener("pointerdown", unlock, {
         once: true,
         passive: true,
       });
+      window.addEventListener("click", unlock, { once: true, passive: true });
     };
 
     configureMutedInlineVideo(video);
@@ -109,14 +140,26 @@ export function useVideoPlayback(
       return;
     }
 
+    const mediaEvents = [
+      "loadedmetadata",
+      "loadeddata",
+      "canplay",
+      "canplaythrough",
+    ] as const;
+    mediaEvents.forEach((event) => video.addEventListener(event, tryPlay));
+
+    const clearRetries = schedulePlayRetries(video, tryPlay);
+
     if (!playInView) {
       tryPlay();
       bindGestureOnce();
-      video.addEventListener("canplay", tryPlay);
       document.addEventListener("visibilitychange", onVisibilityChange);
       return () => {
-        video.removeEventListener("canplay", tryPlay);
+        mediaEvents.forEach((event) =>
+          video.removeEventListener(event, tryPlay),
+        );
         document.removeEventListener("visibilitychange", onVisibilityChange);
+        clearRetries();
         pauseVideo(video);
       };
     }
@@ -135,13 +178,15 @@ export function useVideoPlayback(
     );
 
     observer.observe(video);
-    video.addEventListener("canplay", tryPlay);
     document.addEventListener("visibilitychange", onVisibilityChange);
 
     return () => {
       observer.disconnect();
-      video.removeEventListener("canplay", tryPlay);
+      mediaEvents.forEach((event) =>
+        video.removeEventListener(event, tryPlay),
+      );
       document.removeEventListener("visibilitychange", onVisibilityChange);
+      clearRetries();
       pauseVideo(video);
     };
   }, [ref, enabled, playInView, rootMargin, threshold, src]);
