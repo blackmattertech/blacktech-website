@@ -7,7 +7,6 @@ const TECH_STACK_ITEMS = [
   "Tailwind CSS",
   "Razorpay",
   "Cashfree",
-  "GitHub",
   "Ruby",
   "Python",
   "MongoDB",

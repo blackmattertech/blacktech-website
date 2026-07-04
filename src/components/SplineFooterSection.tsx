@@ -3,7 +3,6 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { resetCookieConsentAndReload } from "../constants/cookieConsent";
 import {
-  Github,
   Instagram,
   Linkedin,
   Mail,
@@ -15,11 +14,6 @@ import {
 const CONTACT_EMAIL = "info@blackmattertech.com";
 
 const CONTACT_PILLS = [
-  {
-    label: "GitHub",
-    href: "https://github.com/blackmattertech",
-    Icon: Github,
-  },
   {
     label: "Email",
     href: `mailto:${CONTACT_EMAIL}`,
