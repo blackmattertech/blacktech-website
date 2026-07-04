@@ -1,14 +1,10 @@
-import { ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
-import { Link } from "react-router-dom";
 import { ImmersiveReveal } from "./motion/ImmersiveReveal";
 import SplitText from "./SplitText";
 import { useSiteLoadReady } from "../context/SiteLoadContext";
 import MutedLoopVideo from "./MutedLoopVideo";
 import { SPOTLIGHT_SECTION_HEADING_TYPO } from "./SpotlightSectionHeading";
 import PremiumCapabilitiesMarquee from "./PremiumCapabilitiesMarquee";
-
-const GITHUB_ORG = "https://github.com/blackmattertech";
 
 const CARDS = [
   {
@@ -18,8 +14,6 @@ const CARDS = [
     label: "CRM & Customer Ops",
     detail: "JavaScript · TypeScript",
     tags: ["CRM", "Sales", "Automation"],
-    href: `${GITHUB_ORG}/xcelcrm`,
-    external: true,
   },
   {
     id: "02",
@@ -28,18 +22,6 @@ const CARDS = [
     label: "Integrations & PPF",
     detail: "APIs · document flows",
     tags: ["APIs", "Integration", "Docs"],
-    href: `${GITHUB_ORG}/xcel-ppf`,
-    external: true,
-  },
-  {
-    id: "03",
-    video:
-      "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260331_053923_22c0a6a5-313c-474c-85ff-3b50d25e944a.mp4",
-    label: "Custom ERP",
-    detail: "TAG Unlimited Clothing",
-    tags: ["ERP", "Ops", "TypeScript"],
-    href: "/case-studies/tag-unlimited-erp",
-    external: false,
   },
   {
     id: "04",
@@ -48,8 +30,6 @@ const CARDS = [
     label: "Inventory & Fulfillment",
     detail: "Warehouse · dispatch flows",
     tags: ["Inventory", "Operations", "Tracking"],
-    href: `${GITHUB_ORG}/xcel-ppf`,
-    external: true,
   },
   {
     id: "05",
@@ -58,8 +38,6 @@ const CARDS = [
     label: "Order Orchestration",
     detail: "B2B workflows · approvals",
     tags: ["Orders", "Workflow", "Automation"],
-    href: `${GITHUB_ORG}/erp`,
-    external: true,
   },
   {
     id: "06",
@@ -68,8 +46,6 @@ const CARDS = [
     label: "Analytics Dashboards",
     detail: "KPI monitoring · BI views",
     tags: ["Analytics", "BI", "Dashboards"],
-    href: `${GITHUB_ORG}`,
-    external: true,
   },
 ] as const;
 
@@ -119,40 +95,18 @@ export default function SystemsCollectionSection() {
 
               {/* Card body */}
               <div className="flex flex-1 flex-col p-5">
-                {/* Index + label row */}
-                <div className="mb-3 flex items-start justify-between gap-3">
-                  <div className="min-w-0 flex-1">
-                    <span className="font-mono text-[10px] text-white/30">
-                      {card.id}
-                    </span>
-                    <h3 className="mt-1.5 text-balance text-base font-medium leading-snug tracking-tight text-white">
-                      {card.label}
-                    </h3>
-                    <p className="mt-0.5 text-xs text-white/40">{card.detail}</p>
-                  </div>
-                  {card.external ? (
-                    <a
-                      href={card.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neon text-black shadow-[0_0_16px_rgba(111,255,0,0.25)] transition-transform duration-200 hover:scale-110"
-                      aria-label={`Open ${card.label} on GitHub`}
-                    >
-                      <ArrowUpRight className="h-4 w-4" />
-                    </a>
-                  ) : (
-                    <Link
-                      to={card.href}
-                      className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neon text-black shadow-[0_0_16px_rgba(111,255,0,0.25)] transition-transform duration-200 hover:scale-110"
-                      aria-label={`View ${card.label} case study`}
-                    >
-                      <ArrowUpRight className="h-4 w-4" />
-                    </Link>
-                  )}
+                <div className="mb-3">
+                  <span className="font-mono text-[10px] text-white/30">
+                    {card.id}
+                  </span>
+                  <h3 className="mt-1.5 text-balance text-base font-medium leading-snug tracking-tight text-white">
+                    {card.label}
+                  </h3>
+                  <p className="mt-0.5 text-xs text-white/40">{card.detail}</p>
                 </div>
 
                 {/* Tags */}
-                <div className="mt-auto flex flex-wrap gap-1.5 pt-4 border-t border-white/[0.07]">
+                <div className="mt-auto flex flex-wrap gap-1.5 border-t border-white/[0.07] pt-4">
                   {card.tags.map((tag) => (
                     <span
                       key={tag}

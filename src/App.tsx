@@ -9,9 +9,6 @@ import Index from "./Index";
 const BlogPage = lazy(() => import("./pages/BlogPage"));
 const BlogDetailPage = lazy(() => import("./pages/BlogDetailPage"));
 const PoliciesPage = lazy(() => import("./pages/PoliciesPage"));
-const TagUnlimitedErpCaseStudyPage = lazy(
-  () => import("./pages/TagUnlimitedErpCaseStudyPage"),
-);
 
 function RouteFallback() {
   return (
@@ -37,10 +34,6 @@ export default function App() {
             <Route path="/blog" element={<BlogPage />} />
             <Route path="/blog/:slug" element={<BlogDetailPage />} />
             <Route path="/policies" element={<PoliciesPage />} />
-            <Route
-              path="/case-studies/tag-unlimited-erp"
-              element={<TagUnlimitedErpCaseStudyPage />}
-            />
           </Routes>
         </Suspense>
       </SeoProvider>

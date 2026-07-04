@@ -41,7 +41,6 @@ export default function SeoSchema() {
         email: "info@blackmattertech.com",
         description: SEO_DESCRIPTION,
         sameAs: [
-          "https://github.com/blackmattertech",
           "https://www.linkedin.com/company/blackmattertech",
           "https://www.instagram.com/blackmattertech",
         ],

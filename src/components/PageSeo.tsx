@@ -72,12 +72,6 @@ const ROUTE_SEO: Record<
       "Privacy, cookies, and terms for BlackMatter Technologies websites and services.",
     imageAlt: "BlackMatter Technologies legal policies",
   },
-  "/case-studies/tag-unlimited-erp": {
-    title: `TAG Unlimited ERP Case Study | ${SITE_NAME}`,
-    description:
-      "How BlackMatter built a custom ERP for TAG Unlimited Clothing — operations, inventory, and workflow in one system.",
-    imageAlt: "TAG Unlimited ERP case study by BlackMatter Technologies",
-  },
 };
 
 const BLOG_DETAIL_FALLBACK = {

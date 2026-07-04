@@ -1,10 +1,10 @@
 import { FormEvent, useId, useState } from "react";
-import { Github, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
 import { ImmersiveReveal } from "./motion/ImmersiveReveal";
 
 const CONTACT_EMAIL_PRIMARY = "info@blackmattertech.com";
+/*
 const CONTACT_EMAIL_SECONDARY = "verma@blackmattertech.com";
-const GITHUB_ORG = "https://github.com/blackmattertech";
 
 const REGISTERED_ADDRESS =
   "27/2, 2nd Floor, 1st Main Road, Palace Guttahalli, Bangalore, Karnataka- 560003";
@@ -14,6 +14,7 @@ const OFFICE_ADDRESS =
 
 const PHONE_DISPLAY = ["748-361-8278", "748-351-8278"] as const;
 const PHONE_TEL = ["tel:+917483618278", "tel:+917483518278"] as const;
+*/
 
 /** Official Google Maps embed (BlackMatter Technologies Pvt. Ltd.). */
 const GOOGLE_MAP_EMBED_URL =
@@ -100,6 +101,8 @@ function ContactLocationFaq() {
               />
             </div>
 
+            {/* Hidden for now — restore Addresses + Contact cards when needed */}
+            {/*
             <div className="shrink-0 space-y-4">
               <article className="rounded-2xl border border-white/20 bg-white/[0.04] p-4 sm:p-5">
                 <p className="text-xs font-medium uppercase tracking-[0.18em] text-white/45">
@@ -140,6 +143,7 @@ function ContactLocationFaq() {
                 </p>
               </article>
             </div>
+            */}
           </div>
 
           {/* Right: FAQ — column stretches to same row height as left */}
@@ -279,20 +283,6 @@ export default function ContactSection() {
                   <p className="mt-1 text-sm font-medium">
                     {CONTACT_EMAIL_PRIMARY}
                   </p>
-                </div>
-              </a>
-              <a
-                href={GITHUB_ORG}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="liquid-glass flex items-center gap-3 rounded-2xl px-5 py-4 text-white transition-colors hover:bg-white/10"
-              >
-                <Github className="h-5 w-5 shrink-0 text-white/70" aria-hidden />
-                <div>
-                  <p className="text-xs uppercase tracking-widest text-white/45">
-                    GitHub
-                  </p>
-                  <p className="mt-1 text-sm font-medium">@blackmattertech</p>
                 </div>
               </a>
             </ImmersiveReveal>
